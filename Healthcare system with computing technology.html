@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTech Future - AI-Powered Healthcare System</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #059669;
+            --danger: #dc2626;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Main Content */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 72px);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            border-right: 1px solid var(--gray-light);
+            padding: 1.5rem 0;
+        }
+        
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .menu-item {
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.2s;
+        }
+        
+        .menu-item:hover {
+            background-color: var(--gray-light);
+        }
+        
+        .menu-item.active {
+            background-color: #eff6ff;
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+        }
+        
+        .menu-item i {
+            width: 24px;
+            text-align: center;
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--gray);
+            color: var(--dark);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--gray-light);
+        }
+        
+        /* Dashboard Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        
+        .card-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Health Data Section */
+        .health-data {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+        }
+        
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* AI Recommendations */
+        .ai-recommendations {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+        }
+        
+        .recommendation {
+            padding: 1rem;
+            border-radius: 6px;
+            background-color: #f0fdf4;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .recommendation-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .recommendation-confidence {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        .recommendation-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Patient Table */
+        .patient-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .patient-table th, 
+        .patient-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .patient-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: var(--gray);
+        }
+        
+        .patient-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .patient-table tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-normal {
+            background-color: #dcfce7;
+            color: var(--secondary);
+        }
+        
+        .status-warning {
+            background-color: #fef9c3;
+            color: #ca8a04;
+        }
+        
+        .status-critical {
+            background-color: #fee2e2;
+            color: var(--danger);
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .health-data {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--gray-light);
+                padding: 0;
+            }
+            
+            .sidebar-menu {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0.5rem 1rem;
+            }
+            
+            .menu-item {
+                padding: 0.75rem 1rem;
+                white-space: nowrap;
+            }
+            
+            .menu-item.active {
+                border-right: none;
+                border-bottom: 3px solid var(--primary);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">HT</div>
+            <span>HealthTech Future</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Patients</a></li>
+                <li><a href="#">Appointments</a></li>
+                <li><a href="#">Analytics</a></li>
+            </ul>
+        </nav>
+        <div class="user-menu">
+            <div class="avatar">JD</div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active">
+                    <i>📊</i> Dashboard
+                </a>
+                <a href="#" class="menu-item">
+                    <i>👨‍⚕️</i> Patients
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📅</i> Appointments
+                </a>
+                <a href="#" class="menu-item">
+                    <i>💊</i> Medications
+                </a>
+                <a href="#" class="menu-item">
+                    <i>🩺</i> Diagnostics
+                </a>
+                <a href="#" class="menu-item">
+                    <i>🧠</i> AI Assistant
+                </a>
+                <a href="#" class="menu-item">
+                    <i>📈</i> Analytics
+                </a>
+                <a href="#" class="menu-item">
+                    <i>⚙️</i> Settings
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">AI-Powered Healthcare Dashboard</h1>
+                <button class="btn btn-primary" id="newPatientBtn">
+                    <i>➕</i> New Patient
+                </button>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Active Patients</h3>
+                        <i>👥</i>
+                    </div>
+                    <div class="card-value">1,248</div>
+                    <p class="card-description">+12% from last month</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Today's Appointments</h3>
+                        <i>📅</i>
+                    </div>
+                    <div class="card-value">42</div>
+                    <p class="card-description">5 waiting now</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">AI Predictions</h3>
+                        <i>🤖</i>
+                    </div>
+                    <div class="card-value">87%</div>
+                    <p class="card-description">Diagnostic accuracy</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Remote Monitoring</h3>
+                        <i>⌚</i>
+                    </div>
+                    <div class="card-value">156</div>
+                    <p class="card-description">Patients being monitored</p>
+                </div>
+            </div>
+            
+            <!-- Health Data Section -->
+            <div class="health-data">
+                <div class="chart-container">
+                    <h3 class="chart-title">Patient Health Trends</h3>
+                    <div id="healthChart" style="height: 300px;">
+                        <!-- Chart would be rendered here with Chart.js -->
+                        <img src="https://via.placeholder.com/800x300?text=AI-Generated+Health+Trends+Chart" 
+                             alt="Health Trends Chart" style="width: 100%; height: 300px; object-fit: cover; border-radius: 4px;">
+                    </div>
+                </div>
+                
+                <div class="ai-recommendations">
+                    <h3 class="chart-title">AI Health Recommendations</h3>
+                    <div class="recommendation">
+                        <div class="recommendation-title">
+                            <span>Diabetes Risk Assessment</span>
+                            <span class="recommendation-confidence">92% confidence</span>
+                        </div>
+                        <p class="recommendation-desc">
+                            Based on glucose levels and lifestyle factors, recommend HbA1c test and dietary consultation.
+                        </p>
+                    </div>
+                    
+                    <div class="recommendation">
+                        <div class="recommendation-title">
+                            <span>Hypertension Alert</span>
+                            <span class="recommendation-confidence">87% confidence</span>
+                        </div>
+                        <p class="recommendation-desc">
+                            Elevated blood pressure detected in 12 patients. Consider medication adjustment.
+                        </p>
+                    </div>
+                    
+                    <div class="recommendation">
+                        <div class="recommendation-title">
+                            <span>Potential Outbreak</span>
+                            <span class="recommendation-confidence">78% confidence</span>
+                        </div>
+                        <p class="recommendation-desc">
+                            Cluster of respiratory symptoms detected. Recommend testing for seasonal viruses.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Patient List -->
+            <h3 class="chart-title" style="margin-bottom: 1rem;">Recent Patients</h3>
+            <table class="patient-table">
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Last Visit</th>
+                        <th>Condition</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#PT-1001</td>
+                        <td>John Smith</td>
+                        <td>45</td>
+                        <td>Today, 10:30 AM</td>
+                        <td>Hypertension</td>
+                        <td><span class="status-badge status-warning">Monitoring</span></td>
+                        <td>
+                            <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">View</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#PT-1002</td>
+                        <td>Maria Garcia</td>
+                        <td>32</td>
+                        <td>Yesterday</td>
+                        <td>Type 2 Diabetes</td>
+                        <td><span class="status-badge status-normal">Stable</span></td>
+                        <td>
+                            <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">View</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#PT-1003</td>
+                        <td>Robert Johnson</td>
+                        <td>68</td>
+                        <td>2 days ago</td>
+                        <td>Coronary Artery Disease</td>
+                        <td><span class="status-badge status-critical">Alert</span></td>
+                        <td>
+                            <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">View</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#PT-1004</td>
+                        <td>Sarah Williams</td>
+                        <td>29</td>
+                        <td>3 days ago</td>
+                        <td>Pregnancy</td>
+                        <td><span class="status-badge status-normal">Stable</span></td>
+                        <td>
+                            <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">View</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#PT-1005</td>
+                        <td>David Kim</td>
+                        <td>52</td>
+                        <td>1 week ago</td>
+                        <td>Asthma</td>
+                        <td><span class="status-badge status-warning">Follow-up</span></td>
+                        <td>
+                            <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">View</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- New Patient Modal -->
+    <div class="modal" id="patientModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">New Patient Registration</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="patientForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" placeholder="John Smith">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <select class="form-control">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Contact Information</label>
+                        <input type="tel" class="form-control" placeholder="Phone Number">
+                        <input type="email" class="form-control" placeholder="Email" style="margin-top: 0.5rem;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Medical History</label>
+                        <textarea class="form-control" rows="3" placeholder="Any known conditions, allergies, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Initial Health Assessment</label>
+                        <div id="aiAssessment" style="background-color: #f0f9ff; padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                            <p style="color: var(--primary); font-weight: 500;">AI will provide initial assessment after data entry</p>
+                        </div>
+                        <button type="button" class="btn btn-outline" style="width: 100%;">
+                            <i>🤖</i> Run AI Health Assessment
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelBtn">Cancel</button>
+                <button class="btn btn-primary">Save Patient</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Backend Simulation Script -->
+    <script>
+        // This simulates backend functionality in a real app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modal functionality
+            const modal = document.getElementById('patientModal');
+            const openModalBtn = document.getElementById('newPatientBtn');
+            const closeModalBtn = document.getElementById('closeModal');
+            const cancelBtn = document.getElementById('cancelBtn');
+            
+            openModalBtn.addEventListener('click', () => {
+                modal.classList.add('active');
+            });
+            
+            closeModalBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+            
+            cancelBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+            
+            // Simulate AI analysis
+            const runAIAnalysis = () => {
+                const aiAssessment = document.getElementById('aiAssessment');
+                const conditions = ['Hypertension risk', 'Diabetes risk', 'Normal'];
+                const randomCondition = conditions[Math.floor(Math.random() * conditions.length)];
+                
+                let assessmentHTML = '';
+                
+                if (randomCondition === 'Normal') {
+                    assessmentHTML = `
+                        <div style="color: var(--secondary);">
+                            <p style="font-weight: 600; margin-bottom: 0.5rem;">✅ Low Risk Assessment</p>
+                            <p style="font-size: 0.9rem;">Based on initial data, patient appears to be in good health with no immediate risk factors detected.</p>
+                        </div>
+                    `;
+                } else {
+                    assessmentHTML = `
+                        <div style="color: var(--danger);">
+                            <p style="font-weight: 600; margin-bottom: 0.5rem;">⚠️ ${randomCondition} Detected</p>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">AI recommends further testing for ${randomCondition.split(' ')[0]} with 85% confidence.</p>
+                            <p style="font-size: 0.85rem; background-color: rgba(220, 38, 38, 0.1); padding: 0.5rem; border-radius: 4px;">
+                                Suggested tests: Blood work, ${randomCondition.split(' ')[0]} screening, lifestyle assessment
+                            </p>
+                        </div>
+                    `;
+                }
+                
+                aiAssessment.innerHTML = assessmentHTML;
+            };
+            
+            // Attach AI analysis to form changes
+            const formInputs = document.querySelectorAll('#patientForm input, #patientForm select, #patientForm textarea');
+            formInputs.forEach(input => {
+                input.addEventListener('change', () => {
+                    // In a real app, we'd debounce this and only run after sufficient data
+                    setTimeout(runAIAnalysis, 1000);
+                });
+            });
+            
+            // Simulate patient data loading
+            setTimeout(() => {
+                console.log('[Backend Simulation] Patient data loaded from database');
+                console.log('[Backend Simulation] AI models initialized for health predictions');
+            }, 500);
+            
+            // Simulate WebSocket connection for real-time monitoring
+            console.log('[Backend Simulation] WebSocket connected to IoT devices');
+            
+            // Simulate periodic health updates
+            setInterval(() => {
+                const statusBadges = document.querySelectorAll('.status-badge');
+                statusBadges.forEach(badge => {
+                    // 5% chance to change status
+                    if (Math.random() < 0.05) {
+                        const statuses = ['status-normal', 'status-warning', 'status-critical'];
+                        const currentStatus = badge.classList[1];
+                        let newStatus;
+                        
+                        do {
+                            newStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                        } while (newStatus === currentStatus);
+                        
+                        badge.classList.remove(currentStatus);
+                        badge.classList.add(newStatus);
+                        
+                        if (newStatus === 'status-critical') {
+                            badge.textContent = 'Alert';
+                        } else if (newStatus === 'status-warning') {
+                            badge.textContent = 'Monitoring';
+                        } else {
+                            badge.textContent = 'Stable';
+                        }
+                        
+                        console.log(`[Backend Simulation] Patient status updated to ${newStatus}`);
+                    }
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
